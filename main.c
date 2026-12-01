@@ -1,4 +1,6 @@
 #include <gtk/gtk.h>
+#include <stdio.h>
+// #include <cjson/cJSON.h>
 
 #include "main.h"
 
@@ -40,6 +42,15 @@ void rename_task_dialog(GSimpleAction *action, GVariant *variant, gpointer user_
     GtkWidget *entry = gtk_entry_new();
     data->entry = GTK_ENTRY(entry);
     gtk_entry_set_placeholder_text(GTK_ENTRY(entry), "Enter your task name");
+
+    GtkListBoxRow *row = gtk_list_box_get_selected_row(data->listbox);
+    GtkWidget *child_outer_box = gtk_list_box_row_get_child(row);
+    GtkWidget *child_inner_box = gtk_widget_get_first_child(child_outer_box);
+    GtkWidget *child_checkbox = gtk_widget_get_first_child(child_inner_box);
+    GtkWidget *child_label = gtk_widget_get_next_sibling(child_checkbox);
+
+    const char *text = gtk_label_get_text(GTK_LABEL(child_label));
+    gtk_editable_set_text(GTK_EDITABLE(entry), text);
 
     gtk_box_append(GTK_BOX(box), entry);
 
@@ -243,6 +254,18 @@ void on_menu_button_active(GObject *object, GParamSpec *pspec, gpointer user_dat
 void add_task(GtkButton *btn, gpointer user_data) {
     TaskData *data = (TaskData *)user_data;
 
+    // cJSON *json = cJSON_CreateObject();
+    // cJSON_AddStringToObject(json, "name", "John Doe");
+    //
+    //
+    // char *json = cJSON_Print(json);
+    //
+    // FILE *fp = fopen("data.json", "w");
+    // if (fp == NULL) {
+    //     printf("Error: Unable to open the file.\n");
+    //     return 1;
+    // }
+
     if (!data || !data->entry || !data->listbox)
         return;
 
@@ -352,21 +375,19 @@ void app_activate(GApplication *app, gpointer *user_data) {
     gtk_box_append(GTK_BOX(box), box_left);
     gtk_box_append(GTK_BOX(box), box_right);
 
+    GtkWidget *searchBtn = gtk_button_new_from_icon_name("folder-saved-search-symbolic");
     GtkWidget *addtaskBtn = gtk_button_new_with_label("Add task");
-    GtkWidget *todayBtn = gtk_button_new_with_label("Today");
-    GtkWidget *inboxBtn = gtk_button_new_with_label("Inbox");
+    // GtkWidget *todayBtn = gtk_button_new_with_label("Today");
+    // GtkWidget *inboxBtn = gtk_button_new_with_label("Inbox");
 
     GtkWidget *entry = gtk_entry_new();
 
+    gtk_box_append(GTK_BOX(box_left), searchBtn);
     gtk_box_append(GTK_BOX(box_left), addtaskBtn);
-    gtk_box_append(GTK_BOX(box_left), todayBtn);
-    gtk_box_append(GTK_BOX(box_left), inboxBtn);
+    // gtk_box_append(GTK_BOX(box_left), todayBtn);
+    // gtk_box_append(GTK_BOX(box_left), inboxBtn);
 
     GtkWidget *toolbar = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 10);
-
-    GtkWidget *searchBtn = gtk_button_new_from_icon_name("folder-saved-search-symbolic");
-
-    gtk_box_append(GTK_BOX(toolbar), searchBtn);
 
     GtkWidget *tasks = gtk_box_new(GTK_ORIENTATION_VERTICAL, 10);
     GtkWidget *listbox = gtk_list_box_new();
