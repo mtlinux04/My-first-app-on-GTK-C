@@ -10,9 +10,8 @@ typedef struct {
 } SearchData;
 
 void on_dialog_destroy(GtkWidget *widget, gpointer user_data);
-void on_tick_button_active(GObject *object, gpointer user_data);
-void on_entry_button_active(GtkEntry *entry, gpointer user_data);
 void rename_task(GtkEditable *editable, gpointer user_data);
+void on_entry_button_active(GtkEntry *entry, gpointer user_data);
 void rename_task_dialog(GSimpleAction *action, GVariant *variant, gpointer user_data);
 void complete_task(GObject *object, gpointer user_data);
 gboolean filter_list(GtkListBoxRow *row, gpointer user_data);
